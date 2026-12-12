@@ -26,6 +26,12 @@ PRODUCT_PRODUCT_PROPERTIES += \
     ro.adb.secure=0
 endif
 
+# Configure AAudio MMAP/NOIRQ data path
+#1 is AAUDIO_POLICY_NEVER so it will not try MMAP
+#2 is AAUDIO_POLICY_AUTO so it will try MMAP then fallback to Legacy path
+PRODUCT_PROPERTY_OVERRIDES := $(filter-out aaudio.mmap_policy=%,$(PRODUCT_PROPERTY_OVERRIDES))
+PRODUCT_PROPERTY_OVERRIDES += aaudio.mmap_policy=1
+
 PRODUCT_PACKAGES += \
     librs_jni
 
@@ -42,3 +48,7 @@ PRODUCT_COPY_FILES += \
 
 PRODUCT_SOONG_NAMESPACES += \
     packages/services/Car/car_product/displaycompat
+
+# Disable tap gesture (double tap to wake) to reduce battery consumption
+PRODUCT_PROPERTY_OVERRIDES += \
+    persist.sys.tap_gesture=0

@@ -376,14 +376,8 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.gms.dck.eligible_wcc=2 \
     ro.gms.dck.se_capability=1
 
-
-# Set support hide display cutout feature
-PRODUCT_PRODUCT_PROPERTIES += \
-    ro.support_hide_display_cutout=true
-
 PRODUCT_PACKAGES += \
-    NoCutoutOverlay \
-    AvoidAppsInCutoutOverlay
+    NoCutoutOverlay
 
 # SKU specific RROs
 PRODUCT_PACKAGES += \
@@ -479,4 +473,4 @@ ifeq ($(USE_GOOGLE_CARRIER_SETTINGS), true)
     $(call soong_config_set,carrier_settings,gs_common_paris_assets_path,paris_data_y25q2/latest/pixel2022)
 endif
 
-PRODUCT_SOONG_ONLY := $(RELEASE_SOONG_ONLY_PANTHER)
+PRODUCT_SOONG_ONLY := true

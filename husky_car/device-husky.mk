@@ -504,13 +504,8 @@ PRODUCT_VENDOR_PROPERTIES += \
 PRODUCT_PACKAGES += \
 	NfcOverlayHusky \
 
-# Set support hide display cutout feature
-PRODUCT_PRODUCT_PROPERTIES += \
-    ro.support_hide_display_cutout=true
-
 PRODUCT_PACKAGES += \
-    NoCutoutOverlay \
-    AvoidAppsInCutoutOverlay
+    NoCutoutOverlay
 
 # ETM
 ifneq (,$(filter userdebug eng, $(TARGET_BUILD_VARIANT)))
@@ -549,4 +544,4 @@ ifeq ($(USE_GOOGLE_CARRIER_SETTINGS), true)
     $(call soong_config_set,carrier_settings,gs_common_paris_assets_path,paris_data_y25q2/latest/pixel2023)
 endif
 
-PRODUCT_SOONG_ONLY := $(RELEASE_SOONG_ONLY_HUSKY)
+PRODUCT_SOONG_ONLY := true
