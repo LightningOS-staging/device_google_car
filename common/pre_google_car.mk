@@ -85,7 +85,6 @@ TARGET_USES_CAR_FUTURE_FEATURES := true
 
 PRODUCT_COPY_FILES += \
         frameworks/native/data/etc/car_core_hardware.xml:system/etc/permissions/car_core_hardware.xml \
-        frameworks/native/data/etc/android.hardware.type.automotive.xml:system/etc/permissions/android.hardware.type.automotive.xml \
         frameworks/native/data/etc/android.hardware.telephony.gsm.xml:system/etc/permissions/android.hardware.telephony.gsm.xml \
         frameworks/native/data/etc/android.hardware.telephony.cdma.xml:system/etc/permissions/android.hardware.telephony.cdma.xml \
         frameworks/native/data/etc/android.hardware.location.gps.xml:system/etc/permissions/android.hardware.location.gps.xml \
@@ -101,11 +100,6 @@ PRODUCT_COPY_FILES += \
 
 PRODUCT_COPY_FILES += \
         device/google_car/common/unavailable_features.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/unavailable_features.xml
-
-ifneq ($(PORTRAIT_UI), true)
-PRODUCT_COPY_FILES += \
-        device/google_car/common/unavailable_features_landscape.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/unavailable_features_landscape.xml
-endif
 
 # broadcast radio feature
 PRODUCT_COPY_FILES += \

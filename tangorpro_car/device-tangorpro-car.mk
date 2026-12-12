@@ -26,6 +26,12 @@ PRODUCT_PRODUCT_PROPERTIES += \
     ro.adb.secure=0
 endif
 
+# Configure AAudio MMAP/NOIRQ data path
+#1 is AAUDIO_POLICY_NEVER so it will not try MMAP
+#2 is AAUDIO_POLICY_AUTO so it will try MMAP then fallback to Legacy path
+PRODUCT_PROPERTY_OVERRIDES := $(filter-out aaudio.mmap_policy=%,$(PRODUCT_PROPERTY_OVERRIDES))
+PRODUCT_PROPERTY_OVERRIDES += aaudio.mmap_policy=1
+
 PRODUCT_PACKAGES += \
     librs_jni
 
@@ -40,5 +46,6 @@ PRODUCT_COPY_FILES += \
     device/google_car/tangorpro_car/NVTCapacitiveTouchScreen.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/NVTCapacitiveTouchScreen.idc \
     device/google_car/tangorpro_car/NVTCapacitivePen.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/NVTCapacitivePen.idc
 
-PRODUCT_SOONG_NAMESPACES += \
-    packages/services/Car/car_product/displaycompat
+# Disable tap gesture (double tap to wake) to reduce battery consumption
+PRODUCT_PROPERTY_OVERRIDES += \
+    persist.sys.tap_gesture=0
